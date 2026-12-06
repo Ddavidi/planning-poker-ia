@@ -79,7 +79,7 @@ Quem sofre com isso: times Scrum/Kanban, Scrum Masters e Product Owners. O resul
 2. **Estimativas de software.** Usa **estimativa relativa por analogia**: a nova história é comparada com histórias já estimadas pelo próprio time, e essas referências vão no prompt. Histórias de 13+ pontos recebem sugestão de divisão, porque estimativas grandes têm incerteza maior (cone da incerteza).
 3. **Engenharia de Requisitos.** A IA avalia se a história é clara e testável (critérios **INVEST**) e gera **perguntas para o PO** quando ela está vaga. Exemplo: a história `N03 - Melhorar o sistema` deve receber confiança baixa e pedidos de esclarecimento, enquanto o método sem IA simplesmente devolve um número.
 4. **Métricas e qualidade de software.** O `avaliar.py` mede a qualidade das estimativas com acerto exato, acerto ±1 carta e erro médio em cartas, comparando a IA com o método base. Isso permite avaliar a solução com dados em vez de impressão.
-5. **Testes e DevOps.** 17 testes automatizados com `pytest`. O modelo de IA é substituído por um **dublê de teste** (`ClienteFalso`), então os testes são determinísticos e rodam sem internet. O GitHub Actions executa os testes a cada *push* (integração contínua).
+5. **Testes e DevOps.** 18 testes automatizados com `pytest`. O modelo de IA é substituído por um **dublê de teste** (`ClienteFalso`), então os testes são determinísticos e rodam sem internet. O GitHub Actions executa os testes a cada *push* (integração contínua).
 
 ## 4. Como testar
 

@@ -39,7 +39,7 @@
 >
 > **4. Métricas e qualidade:** o script `avaliar.py` mede acerto exato, acerto com margem de uma carta e erro médio, comparando a IA com um método sem IA.
 >
-> **5. Testes e DevOps:** são 17 testes automatizados. A IA é substituída por um dublê de teste, então os testes não dependem de internet, e o GitHub Actions roda tudo a cada push."
+> **5. Testes e DevOps:** são 18 testes automatizados. A IA é substituída por um dublê de teste, então os testes não dependem de internet, e o GitHub Actions roda tudo a cada push."
 
 ## 4. Demonstração (3:30 – 6:00)
 
