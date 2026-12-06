@@ -53,7 +53,7 @@
 6. **N03, Melhorar o sistema.** *"A estimativa sem IA dá um número qualquer. A IA baixa a confiança e faz perguntas ao PO: a história não é testável."*
 7. **N05, Recomendação de livros.** Mostre a sugestão de divisão (se a IA der 13 ou mais).
 8. **Validação:** abra `poker_ia/ia.py`, função `validar_resposta`, e explique: *"se a IA citar uma história que não existe, a ferramenta detecta a alucinação e remove"*. Mostre o teste `test_historia_inventada_e_detectada` e rode `pytest`.
-9. **Métricas:** mostre o resultado de `avaliar.py --ia`, com a base em 64% de acerto ±1 carta contra o resultado da IA.
+9. **Métricas:** mostre o resultado de `avaliar.py --ia`. Num teste real, a base acertou a carta exata em 23% (64% com margem de uma carta), e a IA acertou a exata em 68% (100% com margem de uma carta). Use os números da SUA execução, que podem variar um pouco.
 10. **Decisão humana:** mostre o botão *Registrar no histórico*.
 
 ## 5. Análise crítica e encerramento (6:00 – 7:30)

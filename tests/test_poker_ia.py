@@ -167,3 +167,17 @@ def test_gemini_usa_modelo_sugerido_quando_antigo_foi_descontinuado(monkeypatch)
     cliente = ia.ClienteGemini(chave="x", modelo="modelo-velho")
     assert cliente.gerar("oi") == "{}"
     assert cliente.modelo == "modelo-novo" and len(chamadas) == 2
+
+
+def test_espera_e_tenta_de_novo_quando_limite_por_minuto(monkeypatch):
+    from poker_ia import ia
+
+    class Resp:
+        def __init__(self, status, texto=""):
+            self.status_code, self.text = status, texto
+
+    respostas = [Resp(429, '{"retryDelay": "2s"}'), Resp(200)]
+    esperas = []
+    monkeypatch.setattr(ia.time, "sleep", esperas.append)
+    assert ia._post_com_espera(lambda: respostas.pop(0)).status_code == 200
+    assert esperas == [3.0]

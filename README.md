@@ -112,13 +112,16 @@ python avaliar.py        # acurácia da estimativa base
 python avaliar.py --ia   # acurácia da IA (precisa de GEMINI_API_KEY)
 ```
 
-Resultado da estimativa base (sem IA), nas 22 histórias do histórico:
+Resultado obtido com `gemini-3.5-flash-lite` nas 22 histórias do histórico (validação *leave-one-out*):
 
 ```
-Base  n=22 | exato 23% | ±1 carta 64% | erro médio 1.41 cartas
+Base  n=22 | exato 23% | ±1 carta  64% | erro médio 1.41 cartas
+IA    n=22 | exato 68% | ±1 carta 100% | erro médio 0.32 cartas
 ```
 
-A estimativa base só compara palavras. Por isso erra muito em histórias com texto parecido e complexidade diferente, como "Pagamento via Pix" (13) e "Cálculo de multa" (3). A IA consegue considerar integrações, regras de negócio e infraestrutura. Rode `avaliar.py --ia` para comparar.
+A estimativa base só compara palavras. Por isso erra muito em histórias com texto parecido e complexidade diferente, como "Pagamento via Pix" (13 pontos, base estimou 3). A IA considera integrações, regras de negócio e infraestrutura e acertou esse caso.
+
+O erro mais relevante da IA foi "Integração com sistema acadêmico": 21 pontos reais, e ela estimou 13. A IA tende a não chegar ao topo da escala, o que mostra que o time deve continuar decidindo. Como o modelo não é determinístico, os números podem variar um pouco entre execuções.
 
 ## 5. Análise crítica
 

@@ -66,7 +66,7 @@ def main():
                 ia = estimar_com_ia(h, outros, cliente)[0].pontos
             except Exception as erro:  # registra e segue
                 print(f"   ! IA falhou em {h.id}: {erro}")
-            time.sleep(1)  # respeita limite de requisições do plano gratuito
+            time.sleep(4)  # respeita o limite de requisições por minuto do plano gratuito
         pares_base.append((base, h.pontos))
         pares_ia.append((ia, h.pontos))
         print(f"{h.id:<4} {h.pontos:>4} {str(base or '-'):>4} {str(ia or '-'):>4}  {h.titulo}")
@@ -75,6 +75,11 @@ def main():
     imprimir("Base", metricas(pares_base))
     if cliente:
         imprimir("IA", metricas(pares_ia))
+        # comparação justa: base avaliada só nas histórias em que a IA respondeu
+        respondidas = [b for b, i in zip(pares_base, pares_ia) if i[0] is not None]
+        if len(respondidas) < len(pares_base):
+            imprimir("Base*", metricas(respondidas))
+            print("* base calculada apenas nas mesmas histórias em que a IA respondeu")
 
 
 if __name__ == "__main__":

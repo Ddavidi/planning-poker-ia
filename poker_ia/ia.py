@@ -12,6 +12,7 @@ Fluxo:
 import json
 import os
 import re
+import time
 from dataclasses import dataclass, field
 
 import requests
@@ -139,6 +140,21 @@ def validar_resposta(dados: dict, ids_validos: set[str]) -> EstimativaIA:
 
 # ----------------------------------------------------------------------------- clientes LLM
 
+def _post_com_espera(enviar, tentativas: int = 3, espera_padrao: float = 20.0):
+    """Executa a requisição; se a API responder 429 (limite de requisições por minuto,
+    comum no plano gratuito), espera o tempo indicado e tenta de novo."""
+    resp = enviar()
+    for _ in range(tentativas):
+        if resp.status_code != 429 or "per day" in resp.text.lower():
+            break
+        atraso = re.search(r'"retryDelay":\s*"(\d+(?:\.\d+)?)s"', resp.text)
+        segundos = min(float(atraso.group(1)) + 1, 60) if atraso else espera_padrao
+        print(f"[aviso] Limite de requisições atingido; aguardando {segundos:.0f}s...")
+        time.sleep(segundos)
+        resp = enviar()
+    return resp
+
+
 class ClienteGemini:
     """Google Gemini via REST (há chave gratuita em https://aistudio.google.com/apikey)."""
 
@@ -157,7 +173,7 @@ class ClienteGemini:
         return requests.post(url, params={"key": self.chave}, json=corpo, timeout=60)
 
     def gerar(self, prompt: str) -> str:
-        resp = self._chamar(prompt)
+        resp = _post_com_espera(lambda: self._chamar(prompt))
         if resp.status_code == 404:
             # Modelos são descontinuados com frequência; a API costuma indicar o substituto
             # na mensagem de erro ("use models/<novo-modelo>"). Tentamos uma vez com ele.
@@ -165,7 +181,7 @@ class ClienteGemini:
             if sugerido and sugerido.group(1) != self.modelo:
                 print(f"[aviso] Modelo '{self.modelo}' indisponível; usando '{sugerido.group(1)}'.")
                 self.modelo = sugerido.group(1)
-                resp = self._chamar(prompt)
+                resp = _post_com_espera(lambda: self._chamar(prompt))
         if resp.status_code != 200:
             raise RuntimeError(f"Erro da API Gemini ({resp.status_code}): {resp.text[:300]}")
         return resp.json()["candidates"][0]["content"]["parts"][0]["text"]
@@ -182,7 +198,7 @@ class ClienteOpenAICompativel:
             raise ValueError("Defina a variável OPENAI_API_KEY.")
 
     def gerar(self, prompt: str) -> str:
-        resp = requests.post(
+        resp = _post_com_espera(lambda: requests.post(
             f"{self.url_base}/chat/completions",
             headers={"Authorization": f"Bearer {self.chave}"},
             json={
@@ -192,7 +208,7 @@ class ClienteOpenAICompativel:
                 "messages": [{"role": "user", "content": prompt}],
             },
             timeout=60,
-        )
+        ))
         if resp.status_code != 200:
             raise RuntimeError(f"Erro da API ({resp.status_code}): {resp.text[:300]}")
         return resp.json()["choices"][0]["message"]["content"]
