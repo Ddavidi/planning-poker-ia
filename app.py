@@ -35,7 +35,7 @@ with st.sidebar:
                           help="Gratuita em aistudio.google.com/apikey")
     if chave:
         os.environ["GEMINI_API_KEY"] = chave
-    modelo = st.text_input("Modelo", value=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"))
+    modelo = st.text_input("Modelo", value=os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite")
     os.environ["GEMINI_MODEL"] = modelo
     k = st.slider("Histórias de referência no prompt", 1, 6, 4)
     st.divider()

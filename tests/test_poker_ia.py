@@ -142,3 +142,28 @@ def test_registrar_decisao_realimenta_historico(tmp_path):
     arquivo = tmp_path / "hist.csv"
     registrar_decisao(arquivo, Historia("H50", "Nova", "Desc"), 5)
     assert carregar_historias(arquivo)[0].pontos == 5
+
+
+# ------------------------------------------------------------------ troca automática de modelo descontinuado
+def test_gemini_usa_modelo_sugerido_quando_antigo_foi_descontinuado(monkeypatch):
+    from poker_ia import ia
+
+    class Resp:
+        def __init__(self, status, texto="", corpo=None):
+            self.status_code, self.text, self._corpo = status, texto, corpo
+
+        def json(self):
+            return self._corpo
+
+    chamadas = []
+
+    def post_falso(url, **_):
+        chamadas.append(url)
+        if "modelo-velho" in url:
+            return Resp(404, '{"message": "no longer available. Please update your code to use models/modelo-novo for"}')
+        return Resp(200, corpo={"candidates": [{"content": {"parts": [{"text": "{}"}]}}]})
+
+    monkeypatch.setattr(ia.requests, "post", post_falso)
+    cliente = ia.ClienteGemini(chave="x", modelo="modelo-velho")
+    assert cliente.gerar("oi") == "{}"
+    assert cliente.modelo == "modelo-novo" and len(chamadas) == 2

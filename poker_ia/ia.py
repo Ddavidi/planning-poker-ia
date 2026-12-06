@@ -38,6 +38,8 @@ Responda SOMENTE com um JSON válido, sem texto fora dele, neste formato:
   "sugestao_divisao": ["<histórias menores, apenas se pontos >= 13>"]
 }}"""
 
+MODELO_GEMINI_PADRAO = "gemini-3.5-flash-lite"
+
 CAMPOS_LISTA = ["historias_referencia", "riscos", "dependencias", "perguntas_para_o_po", "sugestao_divisao"]
 
 
@@ -142,17 +144,28 @@ class ClienteGemini:
 
     def __init__(self, chave: str | None = None, modelo: str | None = None):
         self.chave = chave or os.getenv("GEMINI_API_KEY")
-        self.modelo = modelo or os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        self.modelo = modelo or os.getenv("GEMINI_MODEL") or MODELO_GEMINI_PADRAO
         if not self.chave:
             raise ValueError("Defina a variável GEMINI_API_KEY com sua chave do Google AI Studio.")
 
-    def gerar(self, prompt: str) -> str:
+    def _chamar(self, prompt: str):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.modelo}:generateContent"
         corpo = {
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
         }
-        resp = requests.post(url, params={"key": self.chave}, json=corpo, timeout=60)
+        return requests.post(url, params={"key": self.chave}, json=corpo, timeout=60)
+
+    def gerar(self, prompt: str) -> str:
+        resp = self._chamar(prompt)
+        if resp.status_code == 404:
+            # Modelos são descontinuados com frequência; a API costuma indicar o substituto
+            # na mensagem de erro ("use models/<novo-modelo>"). Tentamos uma vez com ele.
+            sugerido = re.search(r"use models/([\w.\-]+)", resp.text)
+            if sugerido and sugerido.group(1) != self.modelo:
+                print(f"[aviso] Modelo '{self.modelo}' indisponível; usando '{sugerido.group(1)}'.")
+                self.modelo = sugerido.group(1)
+                resp = self._chamar(prompt)
         if resp.status_code != 200:
             raise RuntimeError(f"Erro da API Gemini ({resp.status_code}): {resp.text[:300]}")
         return resp.json()["candidates"][0]["content"]["parts"][0]["text"]
