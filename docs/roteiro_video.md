@@ -1,73 +1,108 @@
 # Roteiro do vídeo (6 a 8 minutos)
 
-**Antes de gravar:**
-- Deixe abertos: o README no GitHub, o Colab já executado (ou o `streamlit run app.py`) e o VS Code com `poker_ia/ia.py`.
-- Teste a chave do Gemini.
-- Grave a tela com OBS, a gravação do Windows (Win+Alt+R) ou o Loom. Suba no YouTube como **não listado** ou no Google Drive com o link aberto.
+## Antes de gravar (faça nesta ordem)
+
+1. Abra o notebook pelo botão **"Open in Colab"** do README e rode **Ambiente de execução → Executar tudo**.
+2. **Espere terminar tudo ANTES de gravar.** A parte 8 (avaliação) leva 3 a 4 minutos. No vídeo você só vai **rolar a tela e mostrar as saídas prontas**, sem esperar ao vivo.
+3. Anote os números da parte 8 da SUA execução (linhas `Base` e `IA`).
+4. Deixe abertas 3 abas:
+   - **A:** o README no GitHub
+   - **B:** o Colab já executado
+   - **C:** no GitHub, o arquivo `poker_ia/ia.py`, rolado até a função `validar_resposta`
+5. Grave com o **Loom** (já gera o link), o OBS ou Win+Alt+R.
+
+> As respostas da IA mudam um pouco a cada execução. Os exemplos abaixo vêm de um teste real; **fale o que aparecer na sua tela**.
 
 ---
 
-## 1. Abertura e problema (0:00 – 1:00)
+## 1. Abertura e problema (0:00 – 1:00) · aba A
 
-> "Olá, meu nome é ___ e vou apresentar o **Planning Poker IA**.
+> "Olá, meu nome é ___ e vou apresentar o **Planning Poker IA**, uma ferramenta que usa inteligência artificial para apoiar a **estimativa de histórias de usuário** em times ágeis.
 >
-> O problema que escolhi é a **estimativa de histórias de usuário** em times ágeis. No Planning Poker, o time costuma sofrer com três coisas. Primeiro, **ancoragem**: o primeiro número dito puxa o resto do time. Segundo, **memória fraca**: ninguém lembra que uma história parecida custou 13 pontos há três sprints. Terceiro, **riscos escondidos**: integrações e requisitos vagos só aparecem no meio da sprint.
+> No Planning Poker, os times costumam enfrentar três problemas. Primeiro, a **ancoragem**: o primeiro número falado, geralmente do desenvolvedor mais experiente, puxa o voto dos outros. Segundo, a **memória fraca**: ninguém lembra que uma história parecida custou 13 pontos três sprints atrás. Terceiro, os **riscos escondidos**: integrações, dependências e requisitos vagos só aparecem no meio da sprint.
 >
-> Isso gera sprints com compromisso irreal, velocidade instável e retrabalho. Por isso o problema merece atenção."
+> O resultado são sprints com compromisso irreal, velocidade instável e retrabalho. Por isso esse problema é relevante para a Engenharia de Software."
 
-## 2. A ferramenta (1:00 – 2:00)
+## 2. A ferramenta (1:00 – 2:00) · aba A, seção 2 e diagrama
 
-*(mostrar o README, seção 2 e o diagrama)*
+> "A ideia é colocar um **jogador IA** na mesa do Planning Poker. O público-alvo são times Scrum, durante o refinamento do backlog e o planejamento da sprint.
+>
+> As **entradas** são três: o histórico de histórias que o time já estimou, a nova história e os votos do time. As **saídas** são a carta da IA, o nível de confiança, a justificativa, os riscos, as dependências, perguntas para o Product Owner e, quando a história é grande, uma sugestão de divisão.
+>
+> *(apontar o diagrama)* O fluxo funciona assim: primeiro, um algoritmo **sem IA** busca as histórias mais parecidas no histórico. Essas histórias vão no prompt como exemplos. A IA devolve uma resposta em JSON, que a ferramenta **valida automaticamente**. Por fim, a carta da IA é comparada com os votos do time, e **a decisão final é sempre do time**.
+>
+> A diferença para simplesmente perguntar ao ChatGPT é essa: a IA estima **com base no histórico do próprio time**, a resposta é **verificada**, e ela é só **mais um voto**."
 
-> "A ferramenta coloca um **jogador IA** na mesa do Planning Poker. O público-alvo são times Scrum durante o refinamento e o planejamento da sprint.
->
-> As **entradas** são o histórico de histórias que o time já estimou, a nova história e os votos do time. As **saídas** são a carta da IA, a justificativa, os riscos, as dependências, perguntas para o Product Owner e, se a história for grande, uma sugestão de divisão.
->
-> A diferença para simplesmente perguntar ao ChatGPT é que a IA **estima por analogia ao histórico do próprio time**, a resposta passa por **validação automática** e **a decisão é sempre do time**."
+## 3. Conteúdos da disciplina (2:00 – 3:30) · aba A, seção 3
 
-## 3. Conteúdos da disciplina (2:00 – 3:30)
+> "A solução integra cinco conteúdos da disciplina.
+>
+> **Primeiro, métodos ágeis.** A ferramenta implementa as regras do Planning Poker: escala de Fibonacci e, quando os votos ficam a mais de uma carta de distância, quem votou a menor e a maior carta explica o voto. A IA revela a carta junto com o time, para não virar âncora.
+>
+> **Segundo, estimativas.** Uso **estimativa relativa por analogia**. As histórias parecidas, encontradas pelo algoritmo TF-IDF, viram exemplos no prompt. Histórias de 13 pontos ou mais recebem sugestão de divisão, porque estimativas grandes têm muita incerteza.
+>
+> **Terceiro, engenharia de requisitos.** A IA avalia se a história segue os critérios **INVEST**, principalmente se é clara e testável. Quando está vaga, ela gera perguntas para o Product Owner.
+>
+> **Quarto, métricas e qualidade.** Criei um script de avaliação que mede a acurácia das estimativas: acerto exato, acerto com margem de uma carta e erro médio. Ele compara a IA com o método sem IA, então a qualidade é medida com dados.
+>
+> **Quinto, testes e DevOps.** São 19 testes automatizados. A IA é substituída por um **dublê de teste**, então os testes não dependem de internet. O GitHub Actions roda todos os testes a cada envio de código, e esse selo verde no README mostra que eles estão passando."
 
-*(mostrar o README, seção 3)*
+## 4. Demonstração (3:30 – 6:00) · aba B (Colab)
 
-> "Integrei cinco conteúdos da disciplina.
->
-> **1. Métodos ágeis:** a ferramenta implementa as regras do Planning Poker. Se os votos estão a mais de uma carta de distância, quem votou a menor e a maior carta explica. A IA vota junto, com as cartas reveladas ao mesmo tempo, para não virar âncora.
->
-> **2. Estimativas:** uso estimativa relativa **por analogia**. Primeiro, um algoritmo sem IA, o TF-IDF, encontra as histórias mais parecidas no histórico. Essas histórias vão no prompt como exemplos. Histórias de 13 ou mais pontos recebem sugestão de divisão por causa do cone da incerteza.
->
-> **3. Engenharia de Requisitos:** a IA verifica se a história segue o INVEST, principalmente se é testável, e gera perguntas para o PO quando ela está vaga.
->
-> **4. Métricas e qualidade:** o script `avaliar.py` mede acerto exato, acerto com margem de uma carta e erro médio, comparando a IA com um método sem IA.
->
-> **5. Testes e DevOps:** são 18 testes automatizados. A IA é substituída por um dublê de teste, então os testes não dependem de internet, e o GitHub Actions roda tudo a cada push."
+**Partes 2 e 3, entradas e parte sem IA.** Role até a tabela do histórico.
+> "Estas são as entradas: 22 histórias já estimadas de um sistema de biblioteca fictício, e 5 histórias novas. Vou estimar a N02, 'Pagamento de multa com cartão'. Primeiro, sem IA, a ferramenta encontra as histórias parecidas. A mais próxima é a H11, pagamento via Pix, com 13 pontos. A estimativa base, sem IA, deu ___."
 
-## 4. Demonstração (3:30 – 6:00)
+**Parte 4, o prompt.**
+> "**É aqui que a IA participa.** Este é o prompt enviado ao Gemini: as regras, o formato JSON obrigatório, as histórias de referência e a nova história."
 
-*(no Colab ou no Streamlit)*
+**Parte 4, a resposta.** *(exemplo real: 13 pontos, confiança alta)*
+> "A IA estimou ___ pontos, com confiança ___. Na justificativa, ela comparou com a H11 do Pix, porque as duas exigem integração com gateway de pagamento. Também apontou riscos, como o gateway ficar fora do ar ou o cartão ser recusado, dependências e perguntas para o PO."
 
-1. **Entradas:** mostre o histórico (22 histórias) e as novas histórias.
-2. **N02, Pagamento com cartão.** Mostre as similares encontradas sem IA (H11 Pix aparece primeiro) e a estimativa base.
-3. Mostre o **prompt** e diga: *"É aqui que a IA participa. Ela recebe as histórias de referência e devolve um JSON."*
-4. Mostre a **resposta da IA**: carta, justificativa, riscos, dependências e perguntas.
-5. **Rodada:** com os votos do time em 3 e 5, mostre o consenso ou o alerta de divergência da IA.
-6. **N03, Melhorar o sistema.** *"A estimativa sem IA dá um número qualquer. A IA baixa a confiança e faz perguntas ao PO: a história não é testável."*
-7. **N05, Recomendação de livros.** Mostre a sugestão de divisão (se a IA der 13 ou mais).
-8. **Validação:** abra `poker_ia/ia.py`, função `validar_resposta`, e explique: *"se a IA citar uma história que não existe, a ferramenta detecta a alucinação e remove"*. Mostre o teste `test_historia_inventada_e_detectada` e rode `pytest`.
-9. **Métricas:** mostre o resultado de `avaliar.py --ia`. Num teste real, a base acertou a carta exata em 23% (64% com margem de uma carta), e a IA acertou a exata em 68% (100% com margem de uma carta). Use os números da SUA execução, que podem variar um pouco.
-10. **Decisão humana:** mostre o botão *Registrar no histórico*.
+**Parte 5, a rodada.**
+> "Agora o time vota: dois votos 3 e dois votos 5. Como os votos estão a uma carta de distância, há consenso. Mas a IA votou ___, bem acima, e a ferramenta gerou um **alerta**: o time deve ler os riscos antes de decidir. A IA não decide, ela provoca a discussão."
 
-## 5. Análise crítica e encerramento (6:00 – 7:30)
+**Parte 6, a história vaga.** *(exemplo real: base 5; IA 21, confiança baixa)*
+> "Este é um caso importante: 'Melhorar o sistema'. É uma história ruim, porque não é testável. A estimativa sem IA deu ___, como se fosse uma história normal. A IA, por outro lado, deu confiança **baixa**, disse que a história é vaga e fez perguntas ao PO, como *quais telas estão lentas* e *quais são os critérios de aceitação*. Ela ainda sugeriu dividir em histórias concretas."
 
-> "**Benefícios:** a ferramenta traz o histórico do time para a discussão, antecipa riscos e dependências, detecta histórias vagas e explica o raciocínio.
+**Parte 7, recomendação de livros.** *(exemplo real: 8 pontos)*
+> "Aqui a IA posicionou a história entre a H14, de 5 pontos, e a H15, de 13, e explicou o porquê."
+
+**Aba C, validação.** Mostre a função `validar_resposta`.
+> "Como a IA pode errar, a resposta passa por validação. Se a IA der uma carta fora da escala, ela é ajustada. Se o JSON vier quebrado, a ferramenta pede de novo. E se a IA citar uma história que **não existe** no histórico, a ferramenta detecta a **alucinação**, remove a referência e mostra um alerta."
+
+**Parte 8, métricas.** Role até o final.
+> "Para avaliar a qualidade, estimei cada uma das 22 histórias do histórico como se fosse nova e comparei com o valor real do time. O método sem IA acertou a carta exata em ___%. A IA acertou em ___%, e ficou a no máximo uma carta do valor real em ___% dos casos."
+
+**Parte 9, decisão humana.**
+> "Por fim, quem registra a estimativa é o time. Essa função grava a decisão no histórico, e a história passa a servir de referência para as próximas estimativas."
+
+## 5. Análise crítica e encerramento (6:00 – 7:30) · aba A, seção 5
+
+> "**Benefícios:** a ferramenta traz o histórico do time para a discussão, antecipa riscos e dependências, identifica histórias vagas e explica o próprio raciocínio.
 >
-> **Limitações:** a IA pode alucinar. Por isso valido a resposta, mas a validação não pega um risco inventado, por exemplo. Ela não conhece a arquitetura nem a experiência real do time. Se o histórico tiver viés, ela repete esse viés. A mesma história pode receber cartas diferentes em execuções diferentes. E os dados vão para uma API externa, o que é um cuidado de privacidade.
+> **Limitações e riscos:**
+> - A IA pode alucinar. A validação pega histórias inventadas, mas não pega, por exemplo, um risco inventado.
+> - Ela não conhece a arquitetura, a dívida técnica nem a experiência real do time.
+> - Se o histórico tiver viés, por exemplo um time que sempre subestima, a IA repete esse viés.
+> - Ela tende a evitar os extremos. Na avaliação, uma história de 21 pontos foi estimada com 13.
+> - A mesma história pode receber cartas diferentes em execuções diferentes.
+> - A ferramenta depende de uma **API externa**. No plano gratuito há limite de chamadas por minuto, e durante os testes recebi erros 429. Por isso implementei espera automática e nova tentativa.
+> - As histórias são enviadas a um serviço externo, então numa empresa é preciso cuidar da privacidade.
 >
-> Por isso a **validação humana é essencial**: a IA nunca grava uma estimativa, só o time decide.
+> Por tudo isso, **a validação humana é essencial**: a IA nunca grava uma estimativa, só o time decide.
 >
-> **Melhorias futuras:** ler o backlog do Jira ou GitHub, usar o tempo real gasto para calibrar e permitir votação multiusuário em tempo real.
+> **Melhorias futuras, ainda não implementadas:** ler o backlog direto do Jira ou do GitHub, usar o tempo real gasto em cada história para calibrar as estimativas e permitir votação em tempo real, com cada membro no seu computador.
 >
-> O código, as instruções e o notebook estão no link do GitHub. Obrigado!"
+> O código, as instruções e o notebook estão no repositório do GitHub. Obrigado!"
 
 ---
 
-**Dica:** depois de rodar `avaliar.py --ia`, anote os números reais da IA e fale-os no vídeo. Se a IA não for melhor que a base em alguma métrica, **diga isso**: análise crítica honesta vale ponto.
+## Checklist final
+
+- [ ] O vídeo ficou entre **6 e 8 minutos**
+- [ ] Mostrei **onde a IA participa** (o prompt e a resposta)
+- [ ] Citei os **3 ou mais conteúdos** e expliquei como cada um entra na solução
+- [ ] Falei das **limitações** e da **validação humana**
+- [ ] Deixei claro o que é **melhoria futura** (não implementada)
+- [ ] Abri o link do vídeo e o do GitHub numa **aba anônima** e os dois estão acessíveis
+- [ ] Enviei os dois links no Canvas
