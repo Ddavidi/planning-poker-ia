@@ -1,0 +1,6 @@
+id,titulo,descricao
+N01,Login com biometria no app,"Como aluno, quero entrar no app do celular usando digital ou reconhecimento facial para acessar mais rápido."
+N02,Pagamento de multa com cartão,"Como aluno, quero pagar minha multa com cartão de crédito pelo sistema, com baixa automática após confirmação do pagamento."
+N03,Melhorar o sistema,"Como usuário, quero que o sistema fique melhor e mais rápido."
+N04,Histórico de empréstimos,"Como aluno, quero ver o histórico de todos os livros que já peguei emprestado, com filtro por ano."
+N05,Recomendação de livros,"Como aluno, quero receber recomendações de livros com base nos meus empréstimos anteriores e no meu curso."

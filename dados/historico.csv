@@ -1,0 +1,23 @@
+id,titulo,descricao,pontos
+H01,Login com e-mail e senha,"Como aluno, quero entrar no sistema com e-mail institucional e senha para acessar meus empréstimos.",3
+H02,Recuperar senha,"Como usuário, quero recuperar minha senha por e-mail com link temporário para voltar a acessar o sistema.",3
+H03,Login com conta Google,"Como aluno, quero entrar usando minha conta Google institucional (OAuth) para não precisar de outra senha.",5
+H04,Buscar livro por título,"Como aluno, quero buscar livros pelo título para saber se a biblioteca possui o exemplar.",2
+H05,Busca avançada com filtros,"Como aluno, quero filtrar a busca por autor, ano, editora e disponibilidade para encontrar livros mais rápido.",5
+H06,Reservar livro,"Como aluno, quero reservar um livro emprestado para ser avisado quando ele for devolvido. Envolve fila de reservas.",8
+H07,Renovar empréstimo,"Como aluno, quero renovar meu empréstimo pelo sistema desde que não haja reserva para o livro.",3
+H08,Listar meus empréstimos,"Como aluno, quero ver a lista dos meus empréstimos ativos com data de devolução.",1
+H09,Notificação de atraso por e-mail,"Como bibliotecário, quero que o sistema envie e-mail automático aos alunos com devolução atrasada. Requer job agendado.",5
+H10,Cálculo de multa,"Como bibliotecário, quero que o sistema calcule a multa por dia de atraso conforme regras do regulamento.",3
+H11,Pagamento de multa via Pix,"Como aluno, quero pagar minha multa via Pix integrado a um gateway de pagamento externo e ter a baixa automática.",13
+H12,Cadastro de livros,"Como bibliotecário, quero cadastrar novos livros com título, autor, ISBN, editora e quantidade de exemplares.",3
+H13,Importar acervo via planilha,"Como bibliotecário, quero importar o acervo a partir de uma planilha CSV, validando ISBN duplicado e campos obrigatórios.",8
+H14,Relatório de livros mais emprestados,"Como coordenador, quero um relatório mensal dos livros mais emprestados para planejar compras.",5
+H15,Dashboard de indicadores,"Como coordenador, quero um dashboard com gráficos de empréstimos, atrasos e multas por curso, com filtros por período.",13
+H16,Alterar dados do perfil,"Como aluno, quero alterar meu telefone e e-mail secundário no perfil.",1
+H17,Controle de acesso por perfil,"Como administrador, quero definir permissões diferentes para aluno, bibliotecário e coordenador.",8
+H18,Integração com sistema acadêmico,"Como administrador, quero sincronizar a lista de alunos matriculados com o sistema acadêmico da universidade via API legada.",21
+H19,Notificação push no app,"Como aluno, quero receber notificação push no celular quando minha reserva estiver disponível.",8
+H20,Exportar relatório em PDF,"Como coordenador, quero exportar os relatórios em PDF para anexar em documentos oficiais.",3
+H21,Avaliar livro,"Como aluno, quero dar uma nota de 1 a 5 estrelas e um comentário para um livro que já peguei emprestado.",3
+H22,Bloquear usuário inadimplente,"Como bibliotecário, quero que alunos com multa em aberto sejam impedidos de fazer novos empréstimos.",2
