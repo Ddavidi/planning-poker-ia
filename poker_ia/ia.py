@@ -140,7 +140,7 @@ def validar_resposta(dados: dict, ids_validos: set[str]) -> EstimativaIA:
 
 # ----------------------------------------------------------------------------- clientes LLM
 
-def _post_com_espera(enviar, tentativas: int = 3, espera_padrao: float = 20.0):
+def _post_com_espera(enviar, tentativas: int = 5, espera_padrao: float = 30.0):
     """Executa a requisição; se a API responder 429 (limite de requisições por minuto,
     comum no plano gratuito), espera o tempo indicado e tenta de novo."""
     resp = enviar()

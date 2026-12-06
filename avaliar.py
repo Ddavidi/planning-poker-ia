@@ -66,7 +66,7 @@ def main():
                 ia = estimar_com_ia(h, outros, cliente)[0].pontos
             except Exception as erro:  # registra e segue
                 print(f"   ! IA falhou em {h.id}: {erro}")
-            time.sleep(4)  # respeita o limite de requisições por minuto do plano gratuito
+            time.sleep(7)  # ~8 chamadas por minuto: fica abaixo do limite do plano gratuito
         pares_base.append((base, h.pontos))
         pares_ia.append((ia, h.pontos))
         print(f"{h.id:<4} {h.pontos:>4} {str(base or '-'):>4} {str(ia or '-'):>4}  {h.titulo}")
