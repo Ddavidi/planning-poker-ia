@@ -11,7 +11,7 @@
    - **C:** no GitHub, o arquivo `poker_ia/ia.py`, rolado até a função `validar_resposta`
 5. Grave com o **Loom** (já gera o link), o OBS ou Win+Alt+R.
 
-> As respostas da IA mudam um pouco a cada execução. Os exemplos abaixo vêm de um teste real; **fale o que aparecer na sua tela**.
+> Os números abaixo são os da **sua execução de 06/12** (o PDF do Colab). Se você rodar de novo, a IA pode mudar um pouco; nesse caso, fale o que estiver na tela.
 
 ---
 
@@ -50,28 +50,30 @@
 ## 4. Demonstração (3:30 – 6:00) · aba B (Colab)
 
 **Partes 2 e 3, entradas e parte sem IA.** Role até a tabela do histórico.
-> "Estas são as entradas: 22 histórias já estimadas de um sistema de biblioteca fictício, e 5 histórias novas. Vou estimar a N02, 'Pagamento de multa com cartão'. Primeiro, sem IA, a ferramenta encontra as histórias parecidas. A mais próxima é a H11, pagamento via Pix, com 13 pontos. A estimativa base, sem IA, deu ___."
+> "Estas são as entradas: 22 histórias já estimadas de um sistema de biblioteca fictício, e 5 histórias novas. Vou estimar a N02, 'Pagamento de multa com cartão'. Primeiro, sem IA, a ferramenta encontra as histórias parecidas. A mais próxima é a H11, pagamento via Pix, com 13 pontos. A estimativa base, sem IA, deu **8 pontos**."
 
 **Parte 4, o prompt.**
 > "**É aqui que a IA participa.** Este é o prompt enviado ao Gemini: as regras, o formato JSON obrigatório, as histórias de referência e a nova história."
 
-**Parte 4, a resposta.** *(exemplo real: 13 pontos, confiança alta)*
-> "A IA estimou ___ pontos, com confiança ___. Na justificativa, ela comparou com a H11 do Pix, porque as duas exigem integração com gateway de pagamento. Também apontou riscos, como o gateway ficar fora do ar ou o cartão ser recusado, dependências e perguntas para o PO."
+**Parte 4, a resposta.**
+> "A IA estimou **13 pontos**, com confiança **alta**. Na justificativa, ela comparou com a H11 do Pix, porque as duas exigem integração com gateway de pagamento, e usou como referência a H11 e a H10. Ela apontou riscos, como a **integração com o gateway** e o **tratamento de cartões recusados**. Listou dependências, como ter o **gateway configurado** e o **cálculo de multa (H10) pronto**. Fez perguntas ao PO, por exemplo: *o sistema deve guardar os dados do cartão?* E, como deu 13, sugeriu **dividir em duas histórias**: uma para o pagamento e outra para a baixa automática."
 
 **Parte 5, a rodada.**
-> "Agora o time vota: dois votos 3 e dois votos 5. Como os votos estão a uma carta de distância, há consenso. Mas a IA votou ___, bem acima, e a ferramenta gerou um **alerta**: o time deve ler os riscos antes de decidir. A IA não decide, ela provoca a discussão."
+> "Agora o time vota: dois votos 3 e dois votos 5. Como os votos estão a uma carta de distância, há consenso. Mas a IA votou **13**, bem acima da mediana do time, que é **5**, e a ferramenta gerou um **alerta**: o time deve ler os riscos antes de decidir. A IA não decide, ela provoca a discussão."
 
-**Parte 6, a história vaga.** *(exemplo real: base 5; IA 21, confiança baixa)*
-> "Este é um caso importante: 'Melhorar o sistema'. É uma história ruim, porque não é testável. A estimativa sem IA deu ___, como se fosse uma história normal. A IA, por outro lado, deu confiança **baixa**, disse que a história é vaga e fez perguntas ao PO, como *quais telas estão lentas* e *quais são os critérios de aceitação*. Ela ainda sugeriu dividir em histórias concretas."
+**Parte 6, a história vaga.**
+> "Este é um caso importante: 'Melhorar o sistema'. É uma história ruim, porque não é testável. A estimativa sem IA deu **5 pontos**, como se fosse uma história normal. A IA deu **21 pontos**, o máximo da escala, com confiança **baixa**. Ela explicou que a história é vaga demais e fez perguntas ao PO, como *quais telas estão lentas* e *quais métricas de desempenho devemos atingir*. Ainda sugeriu **dividir em três histórias concretas**, como *a listagem de livros carregar em menos de 2 segundos*."
 
-**Parte 7, recomendação de livros.** *(exemplo real: 8 pontos)*
-> "Aqui a IA posicionou a história entre a H14, de 5 pontos, e a H15, de 13, e explicou o porquê."
+**Parte 7, recomendação de livros.**
+> "Aqui a IA deu **8 pontos**, com confiança **média**. Ela posicionou a história entre o relatório de livros mais emprestados, H14, de 5 pontos, e o dashboard, H15, de 13 pontos, e explicou o porquê. Como ficou abaixo de 13, ela **não precisou sugerir divisão**, o que está correto pela regra."
 
 **Aba C, validação.** Mostre a função `validar_resposta`.
 > "Como a IA pode errar, a resposta passa por validação. Se a IA der uma carta fora da escala, ela é ajustada. Se o JSON vier quebrado, a ferramenta pede de novo. E se a IA citar uma história que **não existe** no histórico, a ferramenta detecta a **alucinação**, remove a referência e mostra um alerta."
 
 **Parte 8, métricas.** Role até o final.
-> "Para avaliar a qualidade, estimei cada uma das 22 histórias do histórico como se fosse nova e comparei com o valor real do time. O método sem IA acertou a carta exata em ___%. A IA acertou em ___%, e ficou a no máximo uma carta do valor real em ___% dos casos."
+> "Para avaliar a qualidade, estimei cada uma das 22 histórias do histórico como se fosse nova e comparei com o valor real do time. O método sem IA acertou a carta exata em **23%** das histórias, e ficou a no máximo uma carta do valor real em **64%**. A IA acertou a carta exata em **57%**, e ficou a no máximo uma carta em **100%** dos casos. O erro médio caiu de **1,41 cartas** para **0,43 carta**.
+>
+> Em uma história, a H19, a IA não respondeu: o Google retornou o erro **503, modelo sobrecarregado**. Por isso a IA foi avaliada em 21 histórias. Para a comparação ser justa, a linha Base* mostra o método sem IA nessas mesmas 21: **24%** de acerto exato."
 
 **Parte 9, decisão humana.**
 > "Por fim, quem registra a estimativa é o time. Essa função grava a decisão no histórico, e a história passa a servir de referência para as próximas estimativas."
@@ -84,9 +86,9 @@
 > - A IA pode alucinar. A validação pega histórias inventadas, mas não pega, por exemplo, um risco inventado.
 > - Ela não conhece a arquitetura, a dívida técnica nem a experiência real do time.
 > - Se o histórico tiver viés, por exemplo um time que sempre subestima, a IA repete esse viés.
-> - Ela tende a evitar os extremos. Na avaliação, uma história de 21 pontos foi estimada com 13.
+> - Ela tende a evitar os extremos. Na avaliação, a integração com o sistema acadêmico, H18, tinha **21 pontos** e a IA estimou **13**.
 > - A mesma história pode receber cartas diferentes em execuções diferentes.
-> - A ferramenta depende de uma **API externa**. No plano gratuito há limite de chamadas por minuto, e durante os testes recebi erros 429. Por isso implementei espera automática e nova tentativa.
+> - A ferramenta depende de uma **API externa**. No plano gratuito há limite de chamadas por minuto, e durante os testes recebi erros **429**, de limite excedido. Por isso implementei espera automática e nova tentativa. Na demonstração também apareceu um erro **503**, de serviço sobrecarregado, em uma das histórias.
 > - As histórias são enviadas a um serviço externo, então numa empresa é preciso cuidar da privacidade.
 >
 > Por tudo isso, **a validação humana é essencial**: a IA nunca grava uma estimativa, só o time decide.
